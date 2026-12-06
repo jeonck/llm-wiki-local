@@ -27,7 +27,7 @@ Obsidian + local Markdown is fine for one person, but breaks when several agents
 
 1. 설계문서 읽기: [docs/llm-wiki-local-design.md](docs/llm-wiki-local-design.md) — 원문 DDL 그대로 + 검증 결과 + 열린 질문 포함.
 2. DB 선택: 기본 추천은 **PostgreSQL** (선언적 파티셔닝이 깔끔하고, `tsvector`/GIN과 파티션이 공존하고, 나중에 pgvector 확장 가능). 한국어 전문검색 품질이 최우선이면 MySQL ngram이 유리 — 단 검색 테이블을 따로 나눠야 함.
-3. Phase 0 (검증): Docker Compose로 MySQL 8.0 / PostgreSQL 16을 띄우고 문서의 DDL을 그대로 실행해본 뒤, §8의 수정안(분리 검색 테이블 등)을 적용해 검증.
+3. Phase 0 (검증): `phase0/` 패키지가 준비돼 있다. Docker만 있으면 `./run.sh` 한 번으로 MySQL 원문 DDL 실패(에러 1757) 확인 → 수정안 검증 → 두 DB 검증 쿼리까지 돌릴 수 있다. 자세한 내용은 [phase0/README.md](phase0/README.md) 참조. 이 VM에는 Docker도 MySQL/PostgreSQL도 없어서 실행은 CK 머신(맥북 Docker Desktop 등)에서 해야 한다.
 4. 구현 Phase 0–4는 설계문서 §11 참조.
 
 ## Verified vs not verified
